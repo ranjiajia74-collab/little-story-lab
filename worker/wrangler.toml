@@ -1,0 +1,6 @@
+name = "little-story-lab-api"
+main = "cloudflare-worker.js"
+compatibility_date = "2026-11-30"
+
+# BYOK: users send their own OpenAI API key per request.
+# No OPENAI_API_KEY Worker secret is required.
