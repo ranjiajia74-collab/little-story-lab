@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f0e8" />
+  <meta name="description" content="Little Story Lab — turn everyday photos into playful editorial collage art." />
+  <title>Little Story Lab — AI Photo Collage Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Little Story Lab home">
+      <span class="brand-mark">ls.</span>
+      <span class="brand-name">LITTLE STORY <i>LAB</i></span>
+    </a>
+    <nav class="topnav">
+      <a href="#studio">Studio</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </nav>
+    <div class="top-status"><span class="status-dot"></span><span id="apiStatus">API not connected</span></div>
+  </header>
+
+  <main id="top" class="page-wrap">
+    <section class="intro">
+      <div class="intro-copy">
+        <p class="kicker">A LITTLE MAGIC FOR EVERYDAY PHOTOS <span>✳</span></p>
+        <h1>Make your moments<br><em>a little more</em> <span>playful.</span></h1>
+        <p class="intro-text">把普通照片变成有故事的拼贴艺术。保留真实的你，再让几位纸片小演员闯进画面。</p>
+      </div>
+      <div class="intro-note">
+        <span class="note-star">✳</span>
+        <p>real photos<br>+ tiny stories<br>= <em>little wonders</em></p>
+        <span class="note-index">VOL. 01 / PHOTO EXPERIMENTS</span>
+      </div>
+    </section>
+
+    <section id="studio" class="studio-grid">
+      <aside class="control-panel">
+        <div class="panel-head">
+          <div><span class="step">01 / INPUT</span><h2>Start with a photo</h2></div>
+          <span class="tiny-spark">✳</span>
+        </div>
+
+        <label class="dropzone" id="dropzone" for="imageInput">
+          <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+          <span class="upload-symbol">↑</span>
+          <strong>Drop a photo here</strong>
+          <span class="drop-sub">or click to browse · JPG / PNG / WEBP</span>
+          <span class="drop-limit">MAX 10 MB</span>
+        </label>
+        <div class="file-meta" id="fileMeta">No photo selected yet</div>
+
+        <div class="control-divider"></div>
+        <div class="panel-head compact-head">
+          <div><span class="step">02 / ART DIRECTION</span><h2>Choose a mood</h2></div>
+        </div>
+        <div class="style-list" id="styleList">
+          <button class="style-option active" data-style="story" type="button">
+            <span class="style-thumb thumb-story"><i></i><b></b></span>
+            <span class="style-copy"><strong>Little Story</strong><small>Photo cut-out · tiny people · warm paper</small></span>
+            <span class="style-check">✓</span>
+          </button>
+          <button class="style-option" data-style="doodle" type="button">
+            <span class="style-thumb thumb-doodle"><i></i><b></b></span>
+            <span class="style-copy"><strong>Daily Doodles</strong><small>Small moments · playful scribbles</small></span>
+            <span class="style-check">✓</span>
+          </button>
+          <button class="style-option" data-style="editorial" type="button">
+            <span class="style-thumb thumb-editorial"><i></i><b></b></span>
+            <span class="style-copy"><strong>Soft Editorial</strong><small>Magazine layout · quiet composition</small></span>
+            <span class="style-check">✓</span>
+          </button>
+          <button class="style-option" data-style="dream" type="button">
+            <span class="style-thumb thumb-dream"><i></i><b></b></span>
+            <span class="style-copy"><strong>Dream Notes</strong><small>Surreal details · soft daydream</small></span>
+            <span class="style-check">✓</span>
+          </button>
+        </div>
+
+        <div class="control-divider"></div>
+        <div class="field-group">
+          <label for="customPrompt">Tell the little story <span>OPTIONAL</span></label>
+          <textarea id="customPrompt" rows="3" placeholder="例如：保留我的真实五官和身材，不美颜。让几个小人沿着我的头发搭梯子……"></textarea>
+        </div>
+        <div class="field-group">
+          <label for="preserveFace" class="toggle-row"><span>Preserve my real appearance</span><input id="preserveFace" type="checkbox" checked><i class="toggle"></i></label>
+          <p class="field-hint">尽量保留人物五官、发型、肤色、体型和原始姿态，不做美颜。</p>
+        </div>
+      </aside>
+
+      <section class="canvas-panel">
+        <div class="canvas-toolbar">
+          <div><span class="step">03 / CANVAS</span><h2>Your little world</h2></div>
+          <div class="canvas-actions"><span class="ratio-pill">3 : 4 PORTRAIT</span><button id="resetBtn" class="text-button" type="button">Reset ↺</button></div>
+        </div>
+
+        <div class="artboard" id="artboard">
+          <div class="empty-art" id="emptyArt">
+            <div class="empty-frame">
+              <div class="empty-sun">✳</div>
+              <div class="empty-landscape"><span></span><span></span><span></span></div>
+              <div class="empty-person">◡</div>
+              <div class="empty-sticker">a story<br>is waiting<br>to happen</div>
+            </div>
+            <p>YOUR CANVAS IS WAITING</p>
+            <small>Upload a photo to begin the experiment</small>
+          </div>
+          <div class="loading-state" id="loadingState" hidden>
+            <div class="loader-orbit"><span></span><span></span><span></span></div>
+            <strong>Making a little magic…</strong>
+            <small>Usually takes a short while. Keep this tab open.</small>
+          </div>
+          <img id="resultImage" alt="AI-generated collage poster" hidden />
+        </div>
+
+        <div class="canvas-footer">
+          <div class="result-caption"><span class="caption-dot"></span><span id="resultCaption">Ready when you are</span></div>
+          <div class="result-buttons">
+            <button id="downloadBtn" class="button-outline" type="button" disabled>↓ Download</button>
+            <button id="generateBtn" class="button-primary" type="button" disabled><span>✳</span> Generate artwork</button>
+          </div>
+        </div>
+        <div class="notice" id="notice" role="status" aria-live="polite">Choose a photo and a style to get started.</div>
+      </section>
+
+      <aside class="details-panel">
+        <div class="detail-block">
+          <span class="step">04 / FINISHING</span>
+          <h2>Make it yours</h2>
+          <div class="field-group">
+            <label for="modelSelect">Image model</label>
+            <select id="modelSelect">
+              <option value="gpt-image-2.6-sunburst" selected>GPT Image 2.6 · Sunburst</option>
+              <option value="gpt-image-2.6-flare">GPT Image 2.6 · Flare</option>
+            </select>
+            <p class="field-hint">Sunburst 更适合细节和人物保真；Flare 更适合快速尝试。</p>
+          </div>
+          <div class="field-group">
+            <label for="qualitySelect">Render quality</label>
+            <select id="qualitySelect">
+              <option value="high" selected>High · detailed</option>
+              <option value="medium">Medium · faster</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="layoutSelect">Composition</label>
+            <select id="layoutSelect">
+              <option value="split" selected>Story split · original + collage</option>
+              <option value="full">Full-frame collage · no split</option>
+              <option value="bottom">Cream paper cut-out · focus on subject</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="detail-block api-block">
+          <span class="step">05 / BYOK CONNECTION</span>
+          <h2>Bring your own key</h2>
+          <p class="api-description">每位用户使用自己的 OpenAI API Key。本站不提供共享额度，也不会把你的 Key 保存到服务器。</p>
+
+          <div class="field-group">
+            <label for="connectionMode">Connection mode</label>
+            <select id="connectionMode">
+              <option value="shared" selected>Shared website · project relay</option>
+              <option value="self">Self-hosted · my own Worker</option>
+            </select>
+            <p class="field-hint" id="connectionModeHint">共享网站：使用项目维护者部署的转发 Worker，但图片费用由你自己的 API Key 承担。</p>
+          </div>
+
+          <div class="field-group">
+            <label for="workerUrl">Cloudflare Worker URL</label>
+            <input id="workerUrl" type="url" placeholder="https://your-worker.workers.dev" autocomplete="url" spellcheck="false" />
+            <button id="saveWorkerBtn" class="button-outline full-width" type="button">Check connection</button>
+          </div>
+
+          <div class="field-group">
+            <label for="openaiApiKey">Your OpenAI API Key <span>REQUIRED</span></label>
+            <div class="key-input-wrap">
+              <input id="openaiApiKey" type="password" placeholder="sk-..." autocomplete="off" autocapitalize="off" spellcheck="false" />
+              <button id="toggleApiKeyBtn" class="key-toggle" type="button" aria-label="Show API key">Show</button>
+            </div>
+            <p class="field-hint">Key 只保留在当前页面内存中，生成时通过 Worker 转发给 OpenAI；不会写入 localStorage、GitHub 或本站数据库。刷新页面后需要重新输入。</p>
+            <button id="clearApiKeyBtn" class="text-button key-clear" type="button">Clear key</button>
+          </div>
+
+          <div class="byok-note">
+            <strong>Two ways to use Little Story Lab</strong>
+            <p><b>Shared:</b> use the project relay and your own key.</p>
+            <p><b>Self-hosted:</b> deploy your own Worker so the relay also runs in your Cloudflare account.</p>
+            <p class="field-hint">共享模式下，项目 Worker 会在请求处理期间接收你的 Key，但当前代码不会存储或记录它。需要完全控制转发端时，请选择独立部署。</p>
+          </div>
+          <a class="help-link" href="worker/README.md" target="_blank">BYOK setup guide ↗</a>
+        </div>
+
+        <div class="privacy-note"><span>✳</span><p><strong>Your photo, your choice.</strong><br>图片会发送到你配置的图像服务以完成编辑。本站不会建立个人相册或云端历史记录。</p></div>
+      </aside>
+    </section>
+
+    <section id="how-it-works" class="how-section">
+      <div class="how-title"><span class="step">THE PROCESS</span><h2>From snapshot to story.</h2></div>
+      <div class="how-steps">
+        <article><span>01</span><h3>Pick a moment</h3><p>Choose a photo that means something to you. Keep the real details.</p></article>
+        <article><span>02</span><h3>Set the mood</h3><p>Choose a visual direction and tell us what must stay unchanged.</p></article>
+        <article><span>03</span><h3>Let it play</h3><p>The image model transforms your photo into a small, illustrated world.</p></article>
+      </div>
+    </section>
+
+    <footer class="footer"><span class="brand-mark">ls.</span><span>MADE FOR THE STORIES HIDING IN ORDINARY DAYS.</span><span>OPEN SOURCE · EXPERIMENT 001</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
